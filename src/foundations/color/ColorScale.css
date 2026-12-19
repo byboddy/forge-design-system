@@ -1,0 +1,45 @@
+/* Documentation only. Values here style the Storybook pages and are not design tokens. */
+.ColorScale {
+  max-width: 720px;
+  border-radius: 8px;
+  overflow: hidden;
+  outline: 1px solid rgb(0 0 0 / 0.12);
+  font-family: system-ui, sans-serif;
+}
+
+.ColorScale-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 20px;
+  min-height: 44px;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ColorScale-name {
+  flex: 1 1 140px;
+  font-weight: 500;
+}
+
+.ColorScale-contrast {
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ColorScale-hex {
+  min-width: 68px;
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+
+.ColorScale-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+  gap: 24px;
+  align-items: start;
+}
