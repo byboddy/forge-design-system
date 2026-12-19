@@ -1,0 +1,51 @@
+{
+  "text": {
+    "$type": "typography",
+    "body": {
+      "sm": {
+        "regular": {
+          "$description": "Secondary text: helper text under fields, metadata, timestamps.",
+          "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.12}", "lineHeight": "{font.lineHeight.16}", "fontWeight": "{font.weight.regular}" }
+        },
+        "strong": {
+          "$description": "Small labels: badges, table column headers, counters.",
+          "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.12}", "lineHeight": "{font.lineHeight.16}", "fontWeight": "{font.weight.medium}" }
+        }
+      },
+      "md": {
+        "regular": {
+          "$description": "Default UI text: table cells, field values, descriptions.",
+          "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.14}", "lineHeight": "{font.lineHeight.20}", "fontWeight": "{font.weight.regular}" }
+        },
+        "strong": {
+          "$description": "Controls and emphasis: buttons, field labels, menu items, tabs.",
+          "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.14}", "lineHeight": "{font.lineHeight.20}", "fontWeight": "{font.weight.medium}" }
+        }
+      },
+      "lg": {
+        "regular": {
+          "$description": "Long-form reading: proposal text, notes.",
+          "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.16}", "lineHeight": "{font.lineHeight.24}", "fontWeight": "{font.weight.regular}" }
+        }
+      }
+    },
+    "heading": {
+      "sm": {
+        "$description": "Card and section titles.",
+        "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.16}", "lineHeight": "{font.lineHeight.24}", "fontWeight": "{font.weight.semibold}" }
+      },
+      "md": {
+        "$description": "Dialog and side panel titles.",
+        "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.20}", "lineHeight": "{font.lineHeight.28}", "fontWeight": "{font.weight.semibold}" }
+      },
+      "lg": {
+        "$description": "Page titles. One per page.",
+        "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.24}", "lineHeight": "{font.lineHeight.32}", "fontWeight": "{font.weight.semibold}" }
+      },
+      "xl": {
+        "$description": "Large standalone screens: empty states, sign-in.",
+        "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.size.32}", "lineHeight": "{font.lineHeight.40}", "fontWeight": "{font.weight.semibold}" }
+      }
+    }
+  }
+}
