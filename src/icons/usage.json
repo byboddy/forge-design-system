@@ -5,10 +5,10 @@
     "controls": { "title": "Controls", "description": "Service parts of the interface that are used in many places." }
   },
   "icons": {
-    "target": { "group": "modules", "purpose": "single", "use": "Reserved for the Sales app: its item in navigation.", "notFor": "" },
+    "target": { "group": "modules", "purpose": "single", "use": "Reserved for the Sales app: its item in navigation.", "notFor": "Forge Projects app" },
     "clipboard-check": { "group": "modules", "purpose": "single", "use": "Reserved for the Project app: its item in navigation.", "notFor": "" },
     "hard-hat": { "group": "modules", "purpose": "single", "use": "Reserved for the People app: its item in navigation.", "notFor": "" },
-    "users": { "group": "objects", "purpose": "single", "use": "Reserved for Members: the Members item in navigation.", "notFor": "" },
+    "users": { "group": "objects", "purpose": "single", "use": "Reserved for Members: the Members item in navigation.", "notFor": "Forge People app" },
     "key-round": { "group": "objects", "purpose": "single", "use": "Reserved for Roles and permissions: its item in navigation.", "notFor": "" },
     "mail": { "group": "objects", "purpose": "single", "use": "Reserved for Automated emails: its item in navigation.", "notFor": "" },
     "blocks": { "group": "objects", "purpose": "single", "use": "Reserved for Integrations: its item in navigation.", "notFor": "" },
