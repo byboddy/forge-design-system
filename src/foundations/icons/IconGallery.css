@@ -72,3 +72,59 @@
   align-items: center;
   gap: 16px;
 }
+
+.IconUsage {
+  max-width: 960px;
+  color: #1a1a1a;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.IconUsage-group + .IconUsage-group {
+  margin-top: 32px;
+}
+
+.IconUsage-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.IconUsage-description {
+  margin: 4px 0 8px;
+  color: #5c5c5c;
+}
+
+.IconUsage-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.IconUsage-row svg {
+  flex: none;
+}
+
+.IconUsage-name {
+  flex: 0 0 200px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.IconUsage-use {
+  flex: 1 1 240px;
+}
+
+.IconUsage-notFor {
+  display: block;
+  color: #5c5c5c;
+}
+
+.IconUsage-purpose {
+  flex: none;
+  color: #5c5c5c;
+}

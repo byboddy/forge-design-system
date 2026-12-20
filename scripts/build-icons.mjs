@@ -1,5 +1,7 @@
 // Builds src/icons/icons.generated.ts from the SVG files in src/icons/svg.
 // The SVG files are the source of truth. The generated file is never edited by hand and is not committed.
+// It also checks src/icons/usage.json, which says what an icon means in Forge, and copies that meaning into the code.
+// An icon may have no entry there yet.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -8,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const svgDir = join(root, 'src', 'icons', 'svg');
 const outFile = join(root, 'src', 'icons', 'icons.generated.ts');
+const usageFile = join(root, 'src', 'icons', 'usage.json');
 
 // One contract for every icon, so Lucide icons and our own icons look and behave the same.
 const ROOT_REQUIRED = {
@@ -92,7 +95,7 @@ function readIcon(file, errors) {
 const files = readdirSync(svgDir).filter((file) => file.toLowerCase().endsWith('.svg')).sort();
 const errors = [];
 const seen = new Map();
-const lines = [];
+const icons = [];
 
 for (const file of files) {
   const nodes = readIcon(file, errors);
@@ -101,10 +104,38 @@ for (const file of files) {
   const exported = exportName(name);
   if (seen.has(exported)) errors.push(`${file}: gives the same name ${exported} as ${seen.get(exported)}`);
   seen.set(exported, file);
-  lines.push(`export const ${exported} = /*#__PURE__*/ createIcon(${JSON.stringify(name)}, ${JSON.stringify(nodes)});`);
+  icons.push({ name, exported, nodes });
 }
 
 if (files.length === 0) errors.push('no SVG files found in src/icons/svg');
+
+const names = files.map((file) => file.slice(0, -4));
+
+// usage.json lists only the icons Forge has given a meaning. Every entry must be complete and point to real things.
+const usage = JSON.parse(readFileSync(usageFile, 'utf8'));
+const filled = (value) => typeof value === 'string' && value.trim() !== '';
+for (const [id, group] of Object.entries(usage.groups)) {
+  if (!filled(group.title) || !filled(group.description)) errors.push(`usage.json: the group "${id}" needs a title and a description`);
+}
+for (const [name, entry] of Object.entries(usage.icons)) {
+  if (!names.includes(name)) errors.push(`usage.json: "${name}" has no SVG file in src/icons/svg`);
+  if (!(entry.group in usage.groups)) errors.push(`usage.json: "${name}" uses the group "${entry.group}", which is not defined`);
+  if (entry.purpose !== 'single' && entry.purpose !== 'multi') errors.push(`usage.json: "${name}" purpose must be "single" or "multi"`);
+  if (!filled(entry.use)) errors.push(`usage.json: "${name}" needs a "use" sentence`);
+  if (typeof entry.notFor !== 'string') errors.push(`usage.json: "${name}" needs "notFor"; leave it empty ("") when there is nothing to say`);
+}
+
+// The meaning goes into the code as a comment, so it is visible where an icon is imported and used.
+const comment = (name) => {
+  const entry = usage.icons[name];
+  if (!entry) return 'Not in the Forge set yet. Give it a meaning in src/icons/usage.json before using it.';
+  const text = filled(entry.notFor) ? `${entry.use.trim()} Not for: ${entry.notFor.trim()}` : entry.use.trim();
+  return `Forge: ${text}`.replace(/\*\//g, '* /');
+};
+const lines = icons.map(
+  ({ name, exported, nodes }) =>
+    `/** ${comment(name)} */\nexport const ${exported} = /*#__PURE__*/ createIcon(${JSON.stringify(name)}, ${JSON.stringify(nodes)});`,
+);
 
 if (errors.length > 0) {
   console.error(`Icons: ${errors.length} problem(s), nothing was written.\n` + errors.map((error) => `  ${error}`).join('\n'));
