@@ -13,8 +13,10 @@ const meta = preview.meta({
   argTypes: { icons: { control: false } },
 });
 
+// The accessibility check is off on this page only: scanning 2,199 icons freezes Storybook for several seconds.
 export const AllIcons = meta.story({
   args: { icons: Object.entries(icons) },
+  parameters: { a11y: { test: 'off' } },
 });
 
 // Icons that already have a meaning in Forge. Use these first.
