@@ -37,6 +37,12 @@
   font-size: 13px;
 }
 
+.ColorScale-swatch {
+  flex: 0 0 96px;
+  height: 24px;
+  border-radius: 4px;
+}
+
 .ColorScale-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));

@@ -1,0 +1,15 @@
+{
+  "color": {
+    "alpha": {
+      "$type": "color",
+      "light-5": { "$value": "#001D58", "alpha": 0.05 },
+      "light-10": { "$value": "#001D58", "alpha": 0.1 },
+      "light-15": { "$value": "#001D58", "alpha": 0.15 },
+      "light-25": { "$value": "#001D58", "alpha": 0.25 },
+      "dark-5": { "$value": "#BDD3FF", "alpha": 0.05 },
+      "dark-10": { "$value": "#BDD3FF", "alpha": 0.1 },
+      "dark-15": { "$value": "#BDD3FF", "alpha": 0.15 },
+      "dark-25": { "$value": "#BDD3FF", "alpha": 0.25 }
+    }
+  }
+}
