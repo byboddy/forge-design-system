@@ -1,0 +1,30 @@
+{
+  "groups": {
+    "modules": { "title": "Modules", "description": "Icons of Forge apps." },
+    "objects": { "title": "Objects", "description": "Product entities and sections. One icon for one entity, wherever it is mentioned." },
+    "controls": { "title": "Controls", "description": "Service parts of the interface that are used in many places." }
+  },
+  "icons": {
+    "target": { "group": "modules", "purpose": "single", "use": "Reserved for the Sales app: its item in navigation.", "notFor": "Forge Projects app" },
+    "clipboard-check": { "group": "modules", "purpose": "single", "use": "Reserved for the Project app: its item in navigation.", "notFor": "" },
+    "hard-hat": { "group": "modules", "purpose": "single", "use": "Reserved for the People app: its item in navigation.", "notFor": "" },
+    "users": { "group": "objects", "purpose": "single", "use": "Reserved for Members: the Members item in navigation.", "notFor": "Forge People app" },
+    "key-round": { "group": "objects", "purpose": "single", "use": "Reserved for Roles and permissions: its item in navigation.", "notFor": "" },
+    "mail": { "group": "objects", "purpose": "single", "use": "Reserved for Automated emails: its item in navigation.", "notFor": "" },
+    "blocks": { "group": "objects", "purpose": "single", "use": "Reserved for Integrations: its item in navigation.", "notFor": "" },
+    "circle-dollar-sign": { "group": "objects", "purpose": "single", "use": "Reserved for Job costs: its item in navigation.", "notFor": "" },
+    "layout-grid": { "group": "objects", "purpose": "single", "use": "Reserved for Catalog: its item in navigation.", "notFor": "" },
+    "sheet": { "group": "objects", "purpose": "single", "use": "Reserved for Item fields: its item in navigation.", "notFor": "" },
+    "bookmark": { "group": "objects", "purpose": "single", "use": "Reserved for Saved items: its item in navigation.", "notFor": "" },
+    "map": { "group": "objects", "purpose": "single", "use": "Reserved for Pricing zones: its item in navigation.", "notFor": "" },
+    "tag": { "group": "objects", "purpose": "single", "use": "Reserved for Incentives: its item in navigation.", "notFor": "" },
+    "layers": { "group": "objects", "purpose": "single", "use": "Reserved for Value tiers: its item in navigation.", "notFor": "" },
+    "file-text": { "group": "objects", "purpose": "single", "use": "Reserved for Proposals and contracts: its item in navigation.", "notFor": "" },
+    "file-diff": { "group": "objects", "purpose": "single", "use": "Reserved for Change orders: its item in navigation.", "notFor": "" },
+    "file-plus": { "group": "objects", "purpose": "single", "use": "Reserved for Custom documents: its item in navigation.", "notFor": "" },
+    "library": { "group": "objects", "purpose": "single", "use": "Reserved for Page library: its item in navigation.", "notFor": "" },
+    "settings": { "group": "objects", "purpose": "multi", "use": "Known uses: the Settings item of an app or section in navigation.", "notFor": "" },
+    "chevron-down": { "group": "controls", "purpose": "multi", "use": "Known uses: an expanded group in navigation; the arrow of a select or menu button.", "notFor": "" },
+    "chevron-right": { "group": "controls", "purpose": "multi", "use": "Known uses: a collapsed group in navigation; a link that goes one level deeper.", "notFor": "" }
+  }
+}

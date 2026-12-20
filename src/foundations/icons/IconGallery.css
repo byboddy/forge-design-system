@@ -1,0 +1,130 @@
+/* Documentation only. Values here style the Storybook pages and are not design tokens. */
+.IconGallery,
+.IconSizes {
+  color: #1a1a1a;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.IconGallery-search {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 320px;
+}
+
+.IconGallery-search input {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid rgb(0 0 0 / 0.3);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.IconGallery-count {
+  margin: 12px 0;
+  color: #5c5c5c;
+}
+
+.IconGallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+  gap: 8px;
+}
+
+.IconGallery-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px 12px;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 6px;
+}
+
+.IconGallery-name {
+  max-width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.IconSizes-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.IconSizes-label {
+  flex: 0 0 160px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.IconSizes-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.IconUsage {
+  max-width: 960px;
+  color: #1a1a1a;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.IconUsage-group + .IconUsage-group {
+  margin-top: 32px;
+}
+
+.IconUsage-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.IconUsage-description {
+  margin: 4px 0 8px;
+  color: #5c5c5c;
+}
+
+.IconUsage-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.IconUsage-row svg {
+  flex: none;
+}
+
+.IconUsage-name {
+  flex: 0 0 200px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.IconUsage-use {
+  flex: 1 1 240px;
+}
+
+.IconUsage-notFor {
+  display: block;
+  color: #5c5c5c;
+}
+
+.IconUsage-purpose {
+  flex: none;
+  color: #5c5c5c;
+}

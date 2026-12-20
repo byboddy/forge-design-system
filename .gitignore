@@ -25,3 +25,5 @@ dist-ssr
 
 *storybook.log
 storybook-static
+# Built from src/icons/svg by scripts/build-icons.mjs
+src/icons/icons.generated.ts
