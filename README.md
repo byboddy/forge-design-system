@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# Forge Design System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Tokens, icons and React components of Forge products, documented in Storybook.
 
-Currently, two official plugins are available:
+## Work on the system
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command | What it does |
+|---|---|
+| `npm run storybook` | Opens the documentation at http://localhost:6006. |
+| `npm run tokens` | Builds `src/tokens/tokens.generated.css` from the JSON files in `src/tokens`. |
+| `npm run icons` | Builds `src/icons/icons.generated.ts` from `src/icons/svg` and `src/icons/usage.json`. |
+| `npm run lint` and `npm run lint:css` | Check the code and the styles of components. |
+| `npm run build:lib` | Builds the package into `dist`. |
+| `npm pack` | Builds the package and packs it into `forge-design-system-<version>.tgz`. |
 
-## React Compiler
+## Use the system in a product
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+A product installs the packed file and never copies sources:
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install ../forge-design-system/forge-design-system-<version>.tgz
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```tsx
+import 'forge-design-system/styles.css';
+import { Button, PlusIcon } from 'forge-design-system';
+```
+
+The package carries a guide for AI agents with the rules, every component and every token: `dist/AGENTS.md`, in a product `node_modules/forge-design-system/dist/AGENTS.md`. The guide is generated from the sources by `npm run build:lib`.
+
+## Release a version
+
+1. Change `version` in `package.json`.
+2. Run `npm pack`.
+3. In the product, install the new file. A product keeps its version until someone installs another one.
