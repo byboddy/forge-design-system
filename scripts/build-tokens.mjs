@@ -1,0 +1,161 @@
+// Builds src/tokens/tokens.generated.css from the JSON files in src/tokens/color.
+// Run with "npm run tokens". The script stops with a message if a token file breaks a rule.
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const colorDir = join(root, 'src/tokens/color');
+const outFile = join(root, 'src/tokens/tokens.generated.css');
+
+const PREFIX = 'fds';
+const THEMES = ['light', 'dark'];
+const ACCENT_FILE = 'accent.json';
+const ROLES_FILE = 'roles.json';
+
+function fail(message) {
+  console.error(`Tokens: ${message}`);
+  process.exit(1);
+}
+
+function readJson(name) {
+  try {
+    return JSON.parse(readFileSync(join(colorDir, name), 'utf8'));
+  } catch (error) {
+    fail(`cannot read ${name}: ${error.message}`);
+  }
+}
+
+// 1. Color scales: every other file in the folder holds one scale under "color".
+const scales = {};
+const scaleFiles = readdirSync(colorDir)
+  .filter((name) => name.endsWith('.json') && name !== ACCENT_FILE && name !== ROLES_FILE)
+  .sort();
+
+for (const file of scaleFiles) {
+  const groups = readJson(file).color ?? fail(`${file} has no "color" group`);
+  for (const [scale, steps] of Object.entries(groups)) {
+    scales[scale] = {};
+    for (const [step, token] of Object.entries(steps)) {
+      if (step.startsWith('$')) continue;
+      const path = `color.${scale}.${step}`;
+      if (!/^#[0-9A-F]{6}$/.test(token.$value ?? '')) fail(`${path} must be a color like #1A2B3C in capital letters`);
+      if ('alpha' in token && !(typeof token.alpha === 'number' && token.alpha > 0 && token.alpha < 1)) {
+        fail(`${path} has an alpha that is not a number between 0 and 1`);
+      }
+      scales[scale][step] = token;
+    }
+  }
+}
+
+function cssColor(token) {
+  if (!('alpha' in token)) return token.$value;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(token.$value.slice(i, i + 2), 16));
+  return `rgb(${r} ${g} ${b} / ${token.alpha})`;
+}
+
+// 2. Accent: one color scale for each module.
+const accent = readJson(ACCENT_FILE).accent ?? fail(`${ACCENT_FILE} has no "accent" group`);
+const modules = Object.entries(accent.modules ?? {});
+if (modules.length === 0) fail(`${ACCENT_FILE} lists no modules`);
+if (!(accent.default in accent.modules)) fail(`the default accent "${accent.default}" is not one of the modules`);
+for (const [module, scale] of modules) {
+  if (!/^[a-z][a-z0-9-]*$/.test(module)) fail(`the module name "${module}" must use small letters, digits and hyphens`);
+  if (!scales[scale]) fail(`the module "${module}" points to the unknown scale "${scale}"`);
+}
+const accentSteps = Object.keys(scales[accent.modules[accent.default]]);
+for (const [module, scale] of modules) {
+  const steps = Object.keys(scales[scale]);
+  if (steps.length !== accentSteps.length || steps.some((step, i) => step !== accentSteps[i])) {
+    fail(`the scale "${scale}" of the module "${module}" does not have the same steps as the default accent scale`);
+  }
+}
+
+// 3. Roles: what components use. Each role points to a scale step or an accent step in both themes.
+function variable(reference, owner) {
+  const match = /^\{(.+)\}$/.exec(reference ?? '');
+  if (!match) fail(`${owner} must be a reference like {color.neutral.100}, not a raw value`);
+  const parts = match[1].split('.');
+  const known =
+    (parts.length === 3 && parts[0] === 'color' && scales[parts[1]]?.[parts[2]]) ||
+    (parts.length === 2 && parts[0] === 'accent' && accentSteps.includes(parts[1]));
+  if (!known) fail(`Unknown token reference ${reference} in ${owner}`);
+  return `var(--${PREFIX}-${parts.join('-')})`;
+}
+
+const roles = [];
+function collect(node, path) {
+  if (node && typeof node === 'object' && '$value' in node) {
+    const name = path.join('.');
+    if (typeof node.$description !== 'string' || node.$description.trim() === '') fail(`Missing $description for ${name}`);
+    const value = node.$value;
+    const themes = value && typeof value === 'object' ? Object.keys(value) : [];
+    if (themes.length !== THEMES.length || THEMES.some((theme) => !themes.includes(theme))) {
+      fail(`${name} must have exactly these values: ${THEMES.join(', ')}`);
+    }
+    const values = Object.fromEntries(THEMES.map((theme) => [theme, variable(value[theme], `${name} (${theme})`)]));
+    const usesAccent = THEMES.some((theme) => value[theme].startsWith('{accent.'));
+    roles.push({ name, property: `--${PREFIX}-${path.join('-')}`, description: node.$description, values, usesAccent });
+    return;
+  }
+  for (const [key, child] of Object.entries(node)) {
+    if (key.startsWith('$')) continue;
+    if (!child || typeof child !== 'object') fail(`${[...path, key].join('.')} is not a token or a group`);
+    collect(child, [...path, key]);
+  }
+}
+collect(readJson(ROLES_FILE), []);
+if (roles.length === 0) fail(`${ROLES_FILE} holds no roles`);
+const accentRoles = roles.filter((role) => role.usesAccent);
+
+// 4. Write the stylesheet.
+const lines = [];
+const block = (selectors, declarations) => {
+  lines.push(`${selectors.join(',\n')} {`, ...declarations.map((line) => `  ${line}`), '}', '');
+};
+const roleLines = (list, theme, withDescriptions) =>
+  list.flatMap((role) => [
+    ...(withDescriptions ? [`/* ${role.description} */`] : []),
+    `${role.property}: ${role.values[theme]};`,
+  ]);
+
+lines.push('/* Generated by scripts/build-tokens.mjs from src/tokens/color. Do not edit: change the JSON and run "npm run tokens". */', '');
+
+lines.push('/* Color scales. Components do not use these; they use the roles below. */');
+block(
+  [':root'],
+  Object.entries(scales).flatMap(([scale, steps]) =>
+    Object.entries(steps).map(([step, token]) => `--${PREFIX}-color-${scale}-${step}: ${cssColor(token)};`),
+  ),
+);
+
+lines.push(`/* Accent scale of the current module, set with data-accent. Without it the "${accent.default}" scale applies. */`);
+for (const [module, scale] of modules) {
+  block(
+    [...(module === accent.default ? [':root'] : []), `[data-accent="${module}"]`],
+    accentSteps.map((step) => `--${PREFIX}-accent-${step}: var(--${PREFIX}-color-${scale}-${step});`),
+  );
+}
+
+lines.push('/* Roles in the light theme, which is the default. */');
+block([':root', '[data-theme="light"]'], ['color-scheme: light;', ...roleLines(roles, 'light', true)]);
+
+lines.push('/* Roles in the dark theme, set with data-theme="dark". */');
+block(['[data-theme="dark"]'], ['color-scheme: dark;', ...roleLines(roles, 'dark', false)]);
+
+lines.push(
+  '/* A custom property keeps the value it had where it was declared. The roles that point to the accent scale',
+  '   are therefore declared again wherever data-accent changes the scale, once for each theme around it.',
+  '   This covers a theme set on the page and one area of the other theme inside it, not deeper theme nesting. */',
+);
+block(['[data-accent]'], roleLines(accentRoles, 'light', false));
+block(['[data-theme="dark"] [data-accent]', '[data-theme="dark"][data-accent]'], roleLines(accentRoles, 'dark', false));
+block(['[data-theme="light"] [data-accent]', '[data-theme="light"][data-accent]'], roleLines(accentRoles, 'light', false));
+
+const css = `${lines.join('\n').trimEnd()}\n`;
+writeFileSync(outFile, css);
+
+const stepCount = Object.values(scales).reduce((sum, steps) => sum + Object.keys(steps).length, 0);
+const hash = createHash('sha256').update(css).digest('hex');
+console.log(`Tokens: ${stepCount} scale steps, ${modules.length} accent modules, ${roles.length} roles, sha256 ${hash}`);
