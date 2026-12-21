@@ -1,0 +1,163 @@
+/* Button and IconButton. Every color, size and font here comes from a token.
+   The data-state attribute is for documentation only: it shows a hover, pressed or focus state without a pointer. */
+.fds-Button {
+  --button-background: transparent;
+  --button-border: transparent;
+  --button-text: var(--fds-text-secondary);
+  --button-icon: var(--fds-icon-secondary);
+
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fds-space-4);
+  box-sizing: border-box;
+  height: var(--fds-control-height-md);
+  margin: 0;
+  padding: 0 var(--fds-space-16);
+  border: 0;
+  border-radius: var(--fds-radius-md);
+  background-color: var(--button-background);
+  /* The outline is drawn inside the button, so it does not change the button's size. */
+  box-shadow: inset 0 0 0 var(--fds-border-width-thin) var(--button-border);
+  color: var(--button-text);
+  font: var(--fds-font-body-md-strong);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.fds-Button[data-size='sm'] {
+  height: var(--fds-control-height-sm);
+  padding: 0 var(--fds-space-12);
+}
+
+/* IconButton: as wide as it is high. */
+.fds-Button[data-icon-only] {
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+/* A label that does not fit stays on one line and ends with an ellipsis. */
+.fds-Button-label {
+  min-width: 0;
+  padding: 0 var(--fds-space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fds-Button-icon {
+  flex: none;
+  color: var(--button-icon);
+}
+
+.fds-Button:is(:focus-visible, [data-state='focus']) {
+  outline: var(--fds-border-width-thick) solid var(--fds-border-focus);
+  outline-offset: var(--fds-space-2);
+}
+
+.fds-Button:disabled {
+  cursor: default;
+}
+
+/* Solid, neutral */
+.fds-Button[data-variant='solid'][data-tone='neutral'] {
+  --button-background: var(--fds-background-neutral-solid);
+  --button-text: var(--fds-text-inverse);
+  --button-icon: var(--fds-icon-inverse);
+}
+
+.fds-Button[data-variant='solid'][data-tone='neutral']:is(:enabled:hover, [data-state='hover']) {
+  --button-background: var(--fds-background-neutral-solid-hover);
+}
+
+.fds-Button[data-variant='solid'][data-tone='neutral']:is(:enabled:active, [data-state='pressed']) {
+  --button-background: var(--fds-background-neutral-solid-pressed);
+}
+
+/* Solid, accent */
+.fds-Button[data-variant='solid'][data-tone='accent'] {
+  --button-background: var(--fds-background-accent-solid);
+  --button-text: var(--fds-text-on-solid);
+  --button-icon: var(--fds-icon-on-solid);
+}
+
+.fds-Button[data-variant='solid'][data-tone='accent']:is(:enabled:hover, [data-state='hover']) {
+  --button-background: var(--fds-background-accent-solid-hover);
+}
+
+.fds-Button[data-variant='solid'][data-tone='accent']:is(:enabled:active, [data-state='pressed']) {
+  --button-background: var(--fds-background-accent-solid-pressed);
+}
+
+/* Outline, neutral only */
+.fds-Button[data-variant='outline'] {
+  --button-border: var(--fds-border-strong);
+}
+
+.fds-Button[data-variant='outline']:is(:enabled:hover, [data-state='hover']) {
+  --button-border: var(--fds-border-strong-hover);
+  --button-text: var(--fds-text-secondary-hover);
+  --button-icon: var(--fds-icon-secondary-hover);
+}
+
+.fds-Button[data-variant='outline']:is(:enabled:active, [data-state='pressed']) {
+  --button-background: var(--fds-background-neutral-pressed);
+  --button-border: var(--fds-border-strong-hover);
+  --button-text: var(--fds-text-secondary-hover);
+  --button-icon: var(--fds-icon-secondary-hover);
+}
+
+/* Text: no fill and no padding, as high as its line of text */
+.fds-Button[data-variant='text'] {
+  height: auto;
+  padding: 0;
+}
+
+.fds-Button[data-variant='text'][data-size='sm'] {
+  gap: var(--fds-space-2);
+  font: var(--fds-font-body-sm-strong);
+}
+
+/* Keeps the area that reacts to a tap at 24px or more while the button looks smaller. */
+.fds-Button[data-variant='text']::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--fds-space-24));
+  height: max(100%, var(--fds-space-24));
+  transform: translate(-50%, -50%);
+}
+
+.fds-Button[data-variant='text']:is(:enabled:hover, [data-state='hover'], [data-state='pressed']) {
+  --button-text: var(--fds-text-secondary-hover);
+  --button-icon: var(--fds-icon-secondary-hover);
+}
+
+.fds-Button[data-variant='text'][data-tone='accent'] {
+  --button-text: var(--fds-text-accent);
+  --button-icon: var(--fds-icon-accent);
+}
+
+.fds-Button[data-variant='text'][data-tone='accent']:is(:enabled:hover, [data-state='hover'], [data-state='pressed']) {
+  --button-text: var(--fds-text-accent-hover);
+  --button-icon: var(--fds-icon-accent-hover);
+}
+
+/* Disabled wins over every variant, tone and state above. */
+.fds-Button[data-variant]:disabled {
+  --button-text: var(--fds-text-disabled);
+  --button-icon: var(--fds-icon-disabled);
+}
+
+.fds-Button[data-variant='solid']:disabled {
+  --button-background: var(--fds-background-disabled);
+}
+
+.fds-Button[data-variant='outline']:disabled {
+  --button-background: transparent;
+  --button-border: var(--fds-border-default);
+}

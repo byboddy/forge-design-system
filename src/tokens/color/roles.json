@@ -37,6 +37,10 @@
       "$value": { "light": "{color.neutral.0}", "dark": "{color.neutral.1200}" },
       "$description": "Use for text on background/neutral/solid, such as the label of a neutral solid button. Flips with the theme. Not for text on accent fills, where text/on-solid applies."
     },
+    "disabled": {
+      "$value": { "light": "{color.neutral.500}", "dark": "{color.neutral.800}" },
+      "$description": "Use for the text of a disabled control. Not for helper or placeholder text."
+    },
     "accent": {
       "$value": { "light": "{accent.700}", "dark": "{accent.600}" },
       "$description": "Use for links and text buttons. Takes the accent of the current module. Not for body copy or headings: colored text marks something a person can click."
@@ -84,6 +88,10 @@
       "$value": { "light": "{color.neutral.0}", "dark": "{color.neutral.1200}" },
       "$description": "Use for icons on background/neutral/solid, such as the plus in a neutral solid button. Flips with the theme. Not for icons on accent fills, where icon/on-solid applies."
     },
+    "disabled": {
+      "$value": { "light": "{color.neutral.500}", "dark": "{color.neutral.800}" },
+      "$description": "Use for the icon of a disabled control."
+    },
     "accent": {
       "$value": { "light": "{accent.700}", "dark": "{accent.600}" },
       "$description": "Use for the icon of a selected item, the icon of a link or text button, and the icon of a module in navigation. Takes the accent of the current module."
@@ -122,6 +130,10 @@
       "solid-hover": {
         "$value": { "light": "{color.neutral.1100}", "dark": "{color.neutral.200}" },
         "$description": "Use for the solid fill of neutral components, such as the neutral solid button: near-black in the light theme, near-white in the dark theme. Pair with text/inverse and icon/inverse."
+      },
+      "solid-pressed": {
+        "$value": { "light": "{color.neutral.1000}", "dark": "{color.neutral.300}" },
+        "$description": "Use for the solid fill of neutral components, such as the neutral solid button: near-black in the light theme, near-white in the dark theme. Pair with text/inverse and icon/inverse."
       }
     },
     "accent": {
@@ -148,7 +160,15 @@
       "solid-hover": {
         "$value": { "light": "{accent.800}", "dark": "{accent.800}" },
         "$description": "Use for solid accent fills, such as the primary button. Takes the accent of the current module. Pair with text/on-solid and icon/on-solid."
+      },
+      "solid-pressed": {
+        "$value": { "light": "{accent.900}", "dark": "{accent.900}" },
+        "$description": "Use for solid accent fills, such as the primary button. Takes the accent of the current module. Pair with text/on-solid and icon/on-solid."
       }
+    },
+    "disabled": {
+      "$value": { "light": "{color.alpha.light-5}", "dark": "{color.alpha.dark-5}" },
+      "$description": "Use for the fill of a disabled solid control, such as a disabled button."
     }
   },
   "border": {
@@ -168,6 +188,10 @@
     "opaque": {
       "$value": { "light": "{color.neutral.400}", "dark": "{color.neutral.900}" },
       "$description": "Use for lines that cross or overlap, such as the guide lines of a tree, where a semi-transparent line would look darker at the joints."
+    },
+    "focus": {
+      "$value": { "light": "{color.neutral.1200}", "dark": "{color.neutral.100}" },
+      "$description": "Use for the focus ring of an interactive element. Neutral: the same in every module."
     }
   }
 }

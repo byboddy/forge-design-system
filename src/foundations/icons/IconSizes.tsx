@@ -5,7 +5,7 @@ type IconSizesProps = {
   icons: IconComponent[];
 };
 
-const SIZES: IconSize[] = [24, 20, 16];
+const SIZES: IconSize[] = [24, 20, 18, 16];
 
 // The line is 2 units on the 24-unit grid, so its width in px follows the icon size.
 const line = (size: IconSize) => Number(((2 * size) / 24).toFixed(2));

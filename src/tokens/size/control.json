@@ -1,0 +1,15 @@
+{
+  "control": {
+    "height": {
+      "$type": "dimension",
+      "md": {
+        "$value": "36px",
+        "$description": "Default height of controls: buttons and fields."
+      },
+      "sm": {
+        "$value": "32px",
+        "$description": "Compact height of controls, for dense areas such as toolbars and table rows."
+      }
+    }
+  }
+}
