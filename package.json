@@ -1,11 +1,31 @@
 {
   "name": "forge-design-system",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./AGENTS.md": "./dist/AGENTS.md",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:lib": "npm run generate && vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/build-lib.mjs",
+    "prepack": "npm run build:lib",
     "lint": "oxlint",
     "lint:css": "stylelint \"src/components/**/*.css\"",
     "preview": "vite preview",
@@ -19,9 +39,9 @@
     "prestorybook": "npm run generate",
     "prebuild-storybook": "npm run generate"
   },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^11.0.7",
@@ -37,7 +57,9 @@
     "@vitest/coverage-v8": "latest",
     "oxlint": "^1.97.0",
     "playwright": "latest",
+    "react": "^19.3.1",
     "react-docgen": "^8.0.2",
+    "react-dom": "^19.3.1",
     "storybook": "^11.0.7",
     "stylelint": "^18.2.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",

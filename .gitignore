@@ -29,3 +29,5 @@ storybook-static
 src/icons/icons.generated.ts
 # Built from src/tokens/color by scripts/build-tokens.mjs
 src/tokens/tokens.generated.css
+# Built by "npm pack"
+*.tgz
