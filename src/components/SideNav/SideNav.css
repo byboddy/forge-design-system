@@ -1,0 +1,188 @@
+/* SideNav and its parts. Every color and font comes from a token. So does every size, except the three named below.
+   The data-state attribute is for documentation only: it shows a hover, pressed or focus state without a pointer. */
+.fds-SideNav {
+  /* Sizes from the mockup that have no token. */
+  --sidenav-width: 256px;
+  /* The tree line runs under the middle of the 18px icon of the group. */
+  --sidenav-line-offset: calc(var(--fds-space-8) + 9px);
+  --sidenav-turn-radius: 5px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--fds-space-12);
+  box-sizing: border-box;
+  width: var(--sidenav-width);
+  height: 100%;
+  padding: var(--fds-space-12) var(--fds-space-8);
+  overflow-y: auto;
+  background-color: var(--fds-surface-muted);
+  /* The edge is drawn inside the navigation, so it does not change its width. */
+  box-shadow: inset calc(var(--fds-border-width-thin) * -1) 0 0 var(--fds-border-default);
+}
+
+.fds-SideNavList,
+.fds-SideNavGroup-list,
+.fds-SideNavSection-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fds-SideNavList {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--fds-space-2);
+}
+
+.fds-SideNavDivider {
+  flex: none;
+  width: 100%;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--fds-border-width-thin) solid var(--fds-border-default);
+}
+
+/* The item and the header of a group share one look. */
+.fds-SideNavItem-control,
+.fds-SideNavGroup-trigger {
+  --sidenav-item-background: transparent;
+  --sidenav-item-text: var(--fds-text-tertiary);
+  --sidenav-item-icon: var(--fds-icon-tertiary);
+
+  display: flex;
+  align-items: center;
+  gap: var(--fds-space-8);
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--fds-control-height-md);
+  margin: 0;
+  padding: 0 var(--fds-space-8);
+  border: 0;
+  border-radius: var(--fds-radius-md);
+  background-color: var(--sidenav-item-background);
+  color: var(--sidenav-item-text);
+  font: var(--fds-font-body-md-strong);
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.fds-SideNavItem-icon,
+.fds-SideNavGroup-icon {
+  flex: none;
+  color: var(--sidenav-item-icon);
+}
+
+/* A label that does not fit stays on one line and ends with an ellipsis. */
+.fds-SideNavItem-label,
+.fds-SideNavGroup-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fds-SideNavGroup-chevron {
+  flex: none;
+  color: var(--fds-icon-quaternary);
+}
+
+/* The ring is drawn inside the item: items stand close together and the navigation scrolls. */
+:is(.fds-SideNavItem-control, .fds-SideNavGroup-trigger):is(:focus-visible, [data-state='focus']) {
+  outline: var(--fds-border-width-thick) solid var(--fds-border-focus);
+  outline-offset: calc(var(--fds-border-width-thick) * -1);
+}
+
+:is(.fds-SideNavItem-control, .fds-SideNavGroup-trigger):is(:hover, [data-state='hover']) {
+  --sidenav-item-background: var(--fds-background-neutral-hover);
+  --sidenav-item-text: var(--fds-text-tertiary-hover);
+  --sidenav-item-icon: var(--fds-icon-tertiary-hover);
+}
+
+:is(.fds-SideNavItem-control, .fds-SideNavGroup-trigger):is(:active, [data-state='pressed']) {
+  --sidenav-item-background: var(--fds-background-neutral-pressed);
+  --sidenav-item-text: var(--fds-text-tertiary-hover);
+  --sidenav-item-icon: var(--fds-icon-tertiary-hover);
+}
+
+/* An open group: its header is as strong as body text and its icon takes the accent. */
+.fds-SideNavGroup-trigger[aria-expanded='true'] {
+  --sidenav-item-text: var(--fds-text-primary);
+  --sidenav-item-icon: var(--fds-icon-accent);
+}
+
+/* The selected item: the page the person is on. */
+.fds-SideNavItem-control[aria-current='page'] {
+  --sidenav-item-background: var(--fds-background-accent-strong);
+  --sidenav-item-text: var(--fds-text-primary);
+  --sidenav-item-icon: var(--fds-icon-accent);
+}
+
+.fds-SideNavItem-control[aria-current='page']:is(:hover, :active, [data-state='hover'], [data-state='pressed']) {
+  --sidenav-item-background: var(--fds-background-accent-strong-hover);
+}
+
+/* The tree of a group. Rows touch each other, so the line beside them does not break. */
+.fds-SideNavGroup-list .fds-SideNavItem {
+  position: relative;
+  padding: calc(var(--fds-space-2) / 2) 0 calc(var(--fds-space-2) / 2) var(--fds-space-32);
+}
+
+.fds-SideNavGroup-list .fds-SideNavItem-control {
+  gap: var(--fds-space-6);
+  height: var(--fds-control-height-sm);
+  font: var(--fds-font-body-sm-strong);
+}
+
+.fds-SideNavSection-label {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  height: var(--fds-control-height-sm);
+  padding: var(--fds-space-6) var(--fds-space-8) 0 var(--fds-space-40);
+  overflow: hidden;
+  color: var(--fds-text-quaternary);
+  font: var(--fds-font-body-sm-strong);
+  /* The title is centered in the space under the top padding. */
+  line-height: calc(var(--fds-control-height-sm) - var(--fds-space-6));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The tree line: a straight piece beside every row. */
+.fds-SideNavGroup-list .fds-SideNavItem::before,
+.fds-SideNavSection-label::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--sidenav-line-offset);
+  border-left: var(--fds-border-width-thin) solid var(--fds-border-opaque);
+  pointer-events: none;
+}
+
+/* The turn from the line to an item. */
+.fds-SideNavGroup-list .fds-SideNavItem::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--sidenav-line-offset);
+  box-sizing: border-box;
+  width: var(--fds-space-8);
+  height: 50%;
+  border: 0 solid var(--fds-border-opaque);
+  border-bottom-width: var(--fds-border-width-thin);
+  border-left-width: var(--fds-border-width-thin);
+  border-bottom-left-radius: var(--sidenav-turn-radius);
+  pointer-events: none;
+}
+
+/* The last item of a group ends the line: it keeps the turn and drops the straight piece. */
+.fds-SideNavGroup-list > .fds-SideNavItem:last-child::before,
+.fds-SideNavGroup-list > .fds-SideNavSection:last-child .fds-SideNavItem:last-child::before {
+  content: none;
+}
