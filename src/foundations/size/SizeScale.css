@@ -1,0 +1,81 @@
+/* Documentation only. The layout values here style the Storybook pages and are not design tokens.
+   Each sample takes its size from the generated token, so the pages show what components will get. */
+.SizeScale {
+  max-width: 720px;
+  border-radius: 8px;
+  overflow: hidden;
+  outline: 1px solid rgb(0 0 0 / 0.12);
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: #191e28;
+}
+
+.SizeScale-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 56px;
+  padding: 8px 16px;
+  box-sizing: border-box;
+}
+
+.SizeScale-row + .SizeScale-row {
+  border-top: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.SizeScale-sampleBox {
+  flex: 0 0 72px;
+  display: flex;
+  align-items: center;
+}
+
+.SizeScale-sample {
+  display: block;
+  box-sizing: border-box;
+}
+
+.SizeScale-sample--space {
+  height: 24px;
+  background-color: var(--fds-background-accent-solid);
+}
+
+.SizeScale-sample--radius {
+  width: 72px;
+  height: 40px;
+  background-color: var(--fds-background-accent-strong);
+  border: 1px solid var(--fds-background-accent-solid);
+}
+
+.SizeScale-sample--border-width {
+  width: 72px;
+  border-top: 0 solid var(--fds-text-primary);
+}
+
+.SizeScale-text {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.SizeScale-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.SizeScale-description {
+  font-size: 13px;
+  color: #475165;
+}
+
+.SizeScale-value {
+  min-width: 56px;
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}

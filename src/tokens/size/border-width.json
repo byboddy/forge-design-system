@@ -1,0 +1,15 @@
+{
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "thin": {
+        "$value": "1px",
+        "$description": "Use for the outline of controls and containers, and for dividers."
+      },
+      "thick": {
+        "$value": "2px",
+        "$description": "Use for emphasis: the focus ring and the indicator of a selected item."
+      }
+    }
+  }
+}
