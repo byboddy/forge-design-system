@@ -1,10 +1,10 @@
 import { createElement } from 'react';
 import type { ReactElement } from 'react';
 
-export type IconSize = 16 | 20 | 24;
+export type IconSize = 16 | 18 | 20 | 24;
 
 export type IconProps = {
-  /** Width and height in px. The line scales with the icon: 2px at 24, 1.67px at 20, 1.33px at 16. */
+  /** Width and height in px. The line scales with the icon: 2px at 24, 1.67px at 20, 1.5px at 18, 1.33px at 16. */
   size?: IconSize;
   /** Accessible name. Without it the icon is decorative and hidden from screen readers. */
   label?: string;
