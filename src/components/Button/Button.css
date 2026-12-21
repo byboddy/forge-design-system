@@ -1,4 +1,5 @@
-/* Button and IconButton. Every color, size and font here comes from a token. */
+/* Button and IconButton. Every color, size and font here comes from a token.
+   The data-state attribute is for documentation only: it shows a hover, pressed or focus state without a pointer. */
 .fds-Button {
   --button-background: transparent;
   --button-border: transparent;
@@ -7,6 +8,8 @@
 
   position: relative;
   display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
   align-items: center;
   justify-content: center;
   gap: var(--fds-space-4);
@@ -37,8 +40,12 @@
   padding: 0;
 }
 
+/* A label that does not fit stays on one line and ends with an ellipsis. */
 .fds-Button-label {
+  min-width: 0;
   padding: 0 var(--fds-space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .fds-Button-icon {
@@ -46,7 +53,7 @@
   color: var(--button-icon);
 }
 
-.fds-Button:focus-visible {
+.fds-Button:is(:focus-visible, [data-state='focus']) {
   outline: var(--fds-border-width-thick) solid var(--fds-border-focus);
   outline-offset: var(--fds-space-2);
 }
@@ -62,11 +69,11 @@
   --button-icon: var(--fds-icon-inverse);
 }
 
-.fds-Button[data-variant='solid'][data-tone='neutral']:enabled:hover {
+.fds-Button[data-variant='solid'][data-tone='neutral']:is(:enabled:hover, [data-state='hover']) {
   --button-background: var(--fds-background-neutral-solid-hover);
 }
 
-.fds-Button[data-variant='solid'][data-tone='neutral']:enabled:active {
+.fds-Button[data-variant='solid'][data-tone='neutral']:is(:enabled:active, [data-state='pressed']) {
   --button-background: var(--fds-background-neutral-solid-pressed);
 }
 
@@ -77,11 +84,11 @@
   --button-icon: var(--fds-icon-on-solid);
 }
 
-.fds-Button[data-variant='solid'][data-tone='accent']:enabled:hover {
+.fds-Button[data-variant='solid'][data-tone='accent']:is(:enabled:hover, [data-state='hover']) {
   --button-background: var(--fds-background-accent-solid-hover);
 }
 
-.fds-Button[data-variant='solid'][data-tone='accent']:enabled:active {
+.fds-Button[data-variant='solid'][data-tone='accent']:is(:enabled:active, [data-state='pressed']) {
   --button-background: var(--fds-background-accent-solid-pressed);
 }
 
@@ -90,14 +97,17 @@
   --button-border: var(--fds-border-strong);
 }
 
-.fds-Button[data-variant='outline']:enabled:hover {
+.fds-Button[data-variant='outline']:is(:enabled:hover, [data-state='hover']) {
   --button-border: var(--fds-border-strong-hover);
   --button-text: var(--fds-text-secondary-hover);
   --button-icon: var(--fds-icon-secondary-hover);
 }
 
-.fds-Button[data-variant='outline']:enabled:active {
+.fds-Button[data-variant='outline']:is(:enabled:active, [data-state='pressed']) {
   --button-background: var(--fds-background-neutral-pressed);
+  --button-border: var(--fds-border-strong-hover);
+  --button-text: var(--fds-text-secondary-hover);
+  --button-icon: var(--fds-icon-secondary-hover);
 }
 
 /* Text: no fill and no padding, as high as its line of text */
@@ -122,7 +132,7 @@
   transform: translate(-50%, -50%);
 }
 
-.fds-Button[data-variant='text']:enabled:hover {
+.fds-Button[data-variant='text']:is(:enabled:hover, [data-state='hover'], [data-state='pressed']) {
   --button-text: var(--fds-text-secondary-hover);
   --button-icon: var(--fds-icon-secondary-hover);
 }
@@ -132,7 +142,7 @@
   --button-icon: var(--fds-icon-accent);
 }
 
-.fds-Button[data-variant='text'][data-tone='accent']:enabled:hover {
+.fds-Button[data-variant='text'][data-tone='accent']:is(:enabled:hover, [data-state='hover'], [data-state='pressed']) {
   --button-text: var(--fds-text-accent-hover);
   --button-icon: var(--fds-icon-accent-hover);
 }

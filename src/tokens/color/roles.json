@@ -190,8 +190,8 @@
       "$description": "Use for lines that cross or overlap, such as the guide lines of a tree, where a semi-transparent line would look darker at the joints."
     },
     "focus": {
-      "$value": { "light": "{accent.700}", "dark": "{accent.600}" },
-      "$description": "Use for the focus ring of an interactive element. Takes the accent of the current module."
+      "$value": { "light": "{color.neutral.1200}", "dark": "{color.neutral.100}" },
+      "$description": "Use for the focus ring of an interactive element. Neutral: the same in every module."
     }
   }
 }
