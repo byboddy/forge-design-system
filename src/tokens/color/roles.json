@@ -1,0 +1,173 @@
+{
+  "text": {
+    "$type": "color",
+    "primary": {
+      "$value": { "light": "{color.neutral.1200}", "dark": "{color.neutral.100}" },
+      "$description": "Use for the most important text: page and section headings, the label of a selected navigation item, key values."
+    },
+    "secondary": {
+      "$value": { "light": "{color.neutral.1000}", "dark": "{color.neutral.300}" },
+      "$description": "Use for body copy and for the label of a neutral button."
+    },
+    "secondary-hover": {
+      "$value": { "light": "{color.neutral.1200}", "dark": "{color.neutral.100}" },
+      "$description": "Use for body copy and for the label of a neutral button."
+    },
+    "tertiary": {
+      "$value": { "light": "{color.neutral.800}", "dark": "{color.neutral.500}" },
+      "$description": "Use for supporting text and for the label of a navigation item that is not selected."
+    },
+    "tertiary-hover": {
+      "$value": { "light": "{color.neutral.900}", "dark": "{color.neutral.400}" },
+      "$description": "Use for supporting text and for the label of a navigation item that is not selected."
+    },
+    "quaternary": {
+      "$value": { "light": "{color.neutral.600}", "dark": "{color.neutral.700}" },
+      "$description": "Use for group titles in navigation and other text a person does not need to complete a task. Not for body copy, labels or values."
+    },
+    "quaternary-hover": {
+      "$value": { "light": "{color.neutral.700}", "dark": "{color.neutral.600}" },
+      "$description": "Use for group titles in navigation and other text a person does not need to complete a task. Not for body copy, labels or values."
+    },
+    "on-solid": {
+      "$value": { "light": "{color.neutral.0}", "dark": "{color.neutral.0}" },
+      "$description": "Use for text on solid accent fills, such as the label of a primary button. Not for text on surfaces or tinted backgrounds."
+    },
+    "inverse": {
+      "$value": { "light": "{color.neutral.0}", "dark": "{color.neutral.1200}" },
+      "$description": "Use for text on background/neutral/solid, such as the label of a neutral solid button. Flips with the theme. Not for text on accent fills, where text/on-solid applies."
+    },
+    "accent": {
+      "$value": { "light": "{accent.700}", "dark": "{accent.600}" },
+      "$description": "Use for links and text buttons. Takes the accent of the current module. Not for body copy or headings: colored text marks something a person can click."
+    },
+    "accent-hover": {
+      "$value": { "light": "{accent.800}", "dark": "{accent.500}" },
+      "$description": "Use for links and text buttons. Takes the accent of the current module. Not for body copy or headings: colored text marks something a person can click."
+    }
+  },
+  "icon": {
+    "$type": "color",
+    "primary": {
+      "$value": { "light": "{color.neutral.1200}", "dark": "{color.neutral.100}" },
+      "$description": "Use for icons that stand next to text/primary."
+    },
+    "secondary": {
+      "$value": { "light": "{color.neutral.1000}", "dark": "{color.neutral.300}" },
+      "$description": "Use for icons next to text/secondary, such as the icon in a neutral button."
+    },
+    "secondary-hover": {
+      "$value": { "light": "{color.neutral.1200}", "dark": "{color.neutral.100}" },
+      "$description": "Use for icons next to text/secondary, such as the icon in a neutral button."
+    },
+    "tertiary": {
+      "$value": { "light": "{color.neutral.800}", "dark": "{color.neutral.500}" },
+      "$description": "Use for the icon of a navigation item that is not selected, and other supporting icons."
+    },
+    "tertiary-hover": {
+      "$value": { "light": "{color.neutral.900}", "dark": "{color.neutral.400}" },
+      "$description": "Use for the icon of a navigation item that is not selected, and other supporting icons."
+    },
+    "quaternary": {
+      "$value": { "light": "{color.neutral.600}", "dark": "{color.neutral.700}" },
+      "$description": "Use for the least prominent icons that only support the layout, such as expand and collapse chevrons."
+    },
+    "quaternary-hover": {
+      "$value": { "light": "{color.neutral.700}", "dark": "{color.neutral.600}" },
+      "$description": "Use for the least prominent icons that only support the layout, such as expand and collapse chevrons."
+    },
+    "on-solid": {
+      "$value": { "light": "{color.neutral.0}", "dark": "{color.neutral.0}" },
+      "$description": "Use for icons on solid accent fills, such as the plus in a primary button. Not for icons on surfaces or tinted backgrounds."
+    },
+    "inverse": {
+      "$value": { "light": "{color.neutral.0}", "dark": "{color.neutral.1200}" },
+      "$description": "Use for icons on background/neutral/solid, such as the plus in a neutral solid button. Flips with the theme. Not for icons on accent fills, where icon/on-solid applies."
+    },
+    "accent": {
+      "$value": { "light": "{accent.700}", "dark": "{accent.600}" },
+      "$description": "Use for the icon of a selected item, the icon of a link or text button, and the icon of a module in navigation. Takes the accent of the current module."
+    },
+    "accent-hover": {
+      "$value": { "light": "{accent.800}", "dark": "{accent.500}" },
+      "$description": "Use for the icon of a selected item, the icon of a link or text button, and the icon of a module in navigation. Takes the accent of the current module."
+    }
+  },
+  "surface": {
+    "$type": "color",
+    "default": {
+      "$value": { "light": "{color.neutral.0}", "dark": "{color.neutral.1300}" },
+      "$description": "Use as the main background of a page: the content area."
+    },
+    "muted": {
+      "$value": { "light": "{color.neutral.100}", "dark": "{color.neutral.1200}" },
+      "$description": "Use as the background of areas that sit next to the content, such as the sidebar."
+    }
+  },
+  "background": {
+    "$type": "color",
+    "neutral": {
+      "hover": {
+        "$value": { "light": "{color.alpha.light-5}", "dark": "{color.alpha.dark-5}" },
+        "$description": "Use as the fill of a neutral interactive item while it is hovered or pressed, such as a navigation item. At rest the item has no fill. Semi-transparent, so it works on any surface. Not for text."
+      },
+      "pressed": {
+        "$value": { "light": "{color.alpha.light-10}", "dark": "{color.alpha.dark-10}" },
+        "$description": "Use as the fill of a neutral interactive item while it is hovered or pressed, such as a navigation item. At rest the item has no fill. Semi-transparent, so it works on any surface. Not for text."
+      },
+      "solid": {
+        "$value": { "light": "{color.neutral.1200}", "dark": "{color.neutral.100}" },
+        "$description": "Use for the solid fill of neutral components, such as the neutral solid button: near-black in the light theme, near-white in the dark theme. Pair with text/inverse and icon/inverse."
+      },
+      "solid-hover": {
+        "$value": { "light": "{color.neutral.1100}", "dark": "{color.neutral.200}" },
+        "$description": "Use for the solid fill of neutral components, such as the neutral solid button: near-black in the light theme, near-white in the dark theme. Pair with text/inverse and icon/inverse."
+      }
+    },
+    "accent": {
+      "subtle": {
+        "$value": { "light": "{accent.100}", "dark": "{accent.1200}" },
+        "$description": "Use for the lightest tint of the module accent behind content that needs only a hint of it."
+      },
+      "subtle-hover": {
+        "$value": { "light": "{accent.200}", "dark": "{accent.1100}" },
+        "$description": "Use for the lightest tint of the module accent behind content that needs only a hint of it."
+      },
+      "strong": {
+        "$value": { "light": "{accent.200}", "dark": "{accent.1100}" },
+        "$description": "Use for the selected item, such as a selected navigation item. Takes the accent of the current module."
+      },
+      "strong-hover": {
+        "$value": { "light": "{accent.300}", "dark": "{accent.1000}" },
+        "$description": "Use for the selected item, such as a selected navigation item. Takes the accent of the current module."
+      },
+      "solid": {
+        "$value": { "light": "{accent.700}", "dark": "{accent.700}" },
+        "$description": "Use for solid accent fills, such as the primary button. Takes the accent of the current module. Pair with text/on-solid and icon/on-solid."
+      },
+      "solid-hover": {
+        "$value": { "light": "{accent.800}", "dark": "{accent.800}" },
+        "$description": "Use for solid accent fills, such as the primary button. Takes the accent of the current module. Pair with text/on-solid and icon/on-solid."
+      }
+    }
+  },
+  "border": {
+    "$type": "color",
+    "default": {
+      "$value": { "light": "{color.alpha.light-10}", "dark": "{color.alpha.dark-10}" },
+      "$description": "Use to separate areas and group content: the edge of the sidebar, dividers. Semi-transparent, so it works on any surface."
+    },
+    "strong": {
+      "$value": { "light": "{color.alpha.light-15}", "dark": "{color.alpha.dark-15}" },
+      "$description": "Use for the outline of buttons and other controls that need a more visible edge."
+    },
+    "strong-hover": {
+      "$value": { "light": "{color.alpha.light-25}", "dark": "{color.alpha.dark-25}" },
+      "$description": "Use for the outline of buttons and other controls that need a more visible edge."
+    },
+    "opaque": {
+      "$value": { "light": "{color.neutral.400}", "dark": "{color.neutral.900}" },
+      "$description": "Use for lines that cross or overlap, such as the guide lines of a tree, where a semi-transparent line would look darker at the joints."
+    }
+  }
+}

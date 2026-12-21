@@ -1,0 +1,12 @@
+{
+  "accent": {
+    "$description": "The accent scale of the current module. Step accent.N points to step N of the module's color scale.",
+    "default": "admin",
+    "modules": {
+      "admin": "blue",
+      "sales": "purple",
+      "projects": "orange",
+      "people": "pink"
+    }
+  }
+}

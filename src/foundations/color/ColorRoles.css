@@ -1,0 +1,146 @@
+/* Documentation only. The layout values here style the Storybook pages and are not design tokens.
+   Colors inside the samples come from the generated tokens, so the pages show what components will get. */
+.ColorRoles,
+.AccentModules {
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: #191e28;
+}
+
+.ColorRoles {
+  max-width: 960px;
+  border-radius: 8px;
+  overflow: hidden;
+  outline: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.ColorRoles-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.ColorRoles-row + .ColorRoles-row {
+  border-top: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.ColorRoles-text {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.ColorRoles-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ColorRoles-description {
+  font-size: 13px;
+  color: #475165;
+}
+
+.ColorRoles-sample {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  background-color: var(--fds-surface-default);
+  color: var(--fds-text-secondary);
+}
+
+.ColorRoles-chip {
+  flex: 0 0 40px;
+  height: 24px;
+  border-radius: 4px;
+  outline: 1px solid var(--fds-border-strong);
+}
+
+.ColorRoles-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ColorRoles-group + .ColorRoles-group {
+  margin-top: 32px;
+}
+
+.ColorRoles-heading {
+  margin: 0 0 12px;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #191e28;
+  text-transform: capitalize;
+}
+
+.AccentModules {
+  display: grid;
+  gap: 24px;
+  max-width: 960px;
+}
+
+.AccentModules-module {
+  border-radius: 8px;
+  overflow: hidden;
+  outline: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.AccentModules-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #475165;
+  border-bottom: 1px solid rgb(0 0 0 / 0.12);
+}
+
+.AccentModules-title code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 600;
+  color: #191e28;
+}
+
+.AccentModules-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+
+.AccentModules-theme {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background-color: var(--fds-surface-default);
+  color: var(--fds-text-secondary);
+}
+
+.AccentModules-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.AccentModules-label {
+  flex: 1 1 160px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--fds-text-primary);
+  overflow-wrap: anywhere;
+}

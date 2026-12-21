@@ -11,10 +11,12 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "icons": "node scripts/build-icons.mjs",
-    "prepare": "npm run icons",
-    "prebuild": "npm run icons",
-    "prestorybook": "npm run icons",
-    "prebuild-storybook": "npm run icons"
+    "tokens": "node scripts/build-tokens.mjs",
+    "generate": "npm run icons && npm run tokens",
+    "prepare": "npm run generate",
+    "prebuild": "npm run generate",
+    "prestorybook": "npm run generate",
+    "prebuild-storybook": "npm run generate"
   },
   "dependencies": {
     "react": "^19.3.1",
